@@ -1,0 +1,211 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'akipkirui2024@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidCategory(cat) {
+      return cat in [
+        'Birthday',
+        'Wedding',
+        'Anniversary',
+        'Cupcakes',
+        'Chocolate',
+        'Fruit Cakes',
+        'Custom/Theme Cakes',
+        'Vegan/Eggless'
+      ];
+    }
+
+    function isValidTier(tier) {
+      return tier in ['Classic', 'Premium', 'Deluxe'];
+    }
+
+    function isValidCake(data) {
+      return data.keys().hasAll([
+          'name', 'description', 'category', 'tier', 'flavor',
+          'imageUrl', 'sizes', 'minPrice', 'maxPrice',
+          'isFeatured', 'isAvailable', 'avgRating', 'reviewCount', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'description', 'category', 'tier', 'flavor',
+          'imageUrl', 'sizes', 'minPrice', 'maxPrice',
+          'isFeatured', 'isAvailable', 'avgRating', 'reviewCount', 'createdAt', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.description is string && data.description.size() >= 5 && data.description.size() <= 1200
+        && data.category is string && isValidCategory(data.category)
+        && data.tier is string && isValidTier(data.tier)
+        && data.flavor is string && data.flavor.size() >= 2 && data.flavor.size() <= 120
+        && data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 250000
+        && data.sizes is list && data.sizes.size() >= 1 && data.sizes.size() <= 6
+        && data.sizes[0] is map
+        && data.sizes[0].label is string && data.sizes[0].label.size() >= 1 && data.sizes[0].label.size() <= 40
+        && data.sizes[0].price is number && data.sizes[0].price > 0
+        && data.minPrice is number && data.minPrice > 0
+        && data.maxPrice is number && data.maxPrice >= data.minPrice
+        && data.isFeatured is bool
+        && data.isAvailable is bool
+        && data.avgRating is number && data.avgRating >= 0 && data.avgRating <= 5
+        && data.reviewCount is int && data.reviewCount >= 0
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['cakeId', 'cakeName', 'reviewerName', 'rating', 'comment', 'createdAt'])
+        && data.keys().hasOnly(['cakeId', 'cakeName', 'reviewerName', 'rating', 'comment', 'userId', 'createdAt'])
+        && isValidId(data.cakeId)
+        && data.cakeName is string && data.cakeName.size() >= 2 && data.cakeName.size() <= 120
+        && data.reviewerName is string && data.reviewerName.size() >= 2 && data.reviewerName.size() <= 80
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() >= 3 && data.comment.size() <= 600
+        && (!('userId' in data) || data.userId == null || (isSignedIn() && data.userId == request.auth.uid))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidOrderStatus(status) {
+      return status in ['Pending', 'Confirmed', 'Baking', 'Delivered', 'Cancelled'];
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderNumber', 'customerName', 'phone', 'email',
+          'deliveryAddress', 'deliveryDate', 'cakeMessage',
+          'items', 'totalAmount', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'orderNumber', 'customerName', 'phone', 'email',
+          'deliveryAddress', 'deliveryDate', 'cakeMessage',
+          'items', 'totalAmount', 'status', 'userId', 'createdAt', 'updatedAt'
+        ])
+        && data.orderNumber is string && data.orderNumber.size() >= 4 && data.orderNumber.size() <= 32
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 24
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+        && data.deliveryAddress is string && data.deliveryAddress.size() >= 5 && data.deliveryAddress.size() <= 300
+        && data.deliveryDate is string && data.deliveryDate.size() >= 8 && data.deliveryDate.size() <= 20
+        && data.cakeMessage is string && data.cakeMessage.size() <= 150
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 25
+        && data.items[0] is map
+        && data.items[0].cakeId is string && data.items[0].cakeId.size() <= 128
+        && data.items[0].cakeName is string && data.items[0].cakeName.size() <= 120
+        && data.items[0].sizeLabel is string && data.items[0].sizeLabel.size() <= 40
+        && data.items[0].quantity is int && data.items[0].quantity >= 1 && data.items[0].quantity <= 50
+        && data.items[0].unitPrice is number && data.items[0].unitPrice > 0
+        && data.totalAmount is number && data.totalAmount > 0 && data.totalAmount <= 1000000
+        && data.status is string && isValidOrderStatus(data.status)
+        && (!('userId' in data) || data.userId == null || (isSignedIn() && data.userId == request.auth.uid))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidMessage(data) {
+      return data.keys().hasAll(['name', 'email', 'subject', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['name', 'email', 'subject', 'message', 'status', 'createdAt'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+        && data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 160
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 2000
+        && data.status is string && data.status in ['Unread', 'Read']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdmin(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'role', 'createdAt'])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    match /cakes/{cakeId} {
+      allow get: if isValidId(cakeId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(cakeId) && isValidCake(incoming()) && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(cakeId) && isValidCake(incoming())
+        && incoming().createdAt == existing().createdAt
+        && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time);
+      allow delete: if isAdmin() && isValidId(cakeId);
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if true;
+      allow create: if isValidId(reviewId) && isValidReview(incoming()) && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(reviewId) && isValidReview(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(reviewId);
+    }
+
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().status == 'Pending'
+        && incoming().createdAt == request.time
+        && (!('updatedAt' in incoming()));
+      allow update: if isAdmin() && isValidId(orderId) && isValidOrder(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time);
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    match /messages/{messageId} {
+      allow get: if isAdmin() && isValidId(messageId);
+      allow list: if isAdmin();
+      allow create: if isValidId(messageId)
+        && isValidMessage(incoming())
+        && incoming().status == 'Unread'
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(messageId) && isValidMessage(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin() && isValidId(messageId);
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isAdmin() || (isSignedIn() && request.auth.uid == adminUid));
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(adminUid) && isValidAdmin(incoming()) && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(adminUid) && isValidAdmin(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(adminUid);
+    }
+  }
+}

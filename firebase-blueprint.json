@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "Cake": {
+      "title": "Cake",
+      "description": "A bakery cake product in the ELDO CAKES catalog with quality tier, flavor, and size pricing options.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Birthday",
+            "Wedding",
+            "Anniversary",
+            "Cupcakes",
+            "Chocolate",
+            "Fruit Cakes",
+            "Custom/Theme Cakes",
+            "Vegan/Eggless"
+          ]
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["Classic", "Premium", "Deluxe"]
+        },
+        "flavor": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 250000 },
+        "sizes": { "type": "array", "description": "Available sizes and prices in KES" },
+        "minPrice": { "type": "number" },
+        "maxPrice": { "type": "number" },
+        "isFeatured": { "type": "boolean" },
+        "isAvailable": { "type": "boolean" },
+        "avgRating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "description",
+        "category",
+        "tier",
+        "flavor",
+        "imageUrl",
+        "sizes",
+        "minPrice",
+        "maxPrice",
+        "isFeatured",
+        "isAvailable",
+        "avgRating",
+        "reviewCount",
+        "createdAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A public customer review and star rating for a specific cake.",
+      "type": "object",
+      "properties": {
+        "cakeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cakeName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "reviewerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 600 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cakeId", "cakeName", "reviewerName", "rating", "comment", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer cake order with delivery details, custom cake message, and itemized order lines.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "deliveryAddress": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "deliveryDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "cakeMessage": { "type": "string", "maxLength": 150 },
+        "items": { "type": "array", "description": "Line items ordered" },
+        "totalAmount": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Baking", "Delivered", "Cancelled"]
+        },
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "customerName",
+        "phone",
+        "email",
+        "deliveryAddress",
+        "deliveryDate",
+        "cakeMessage",
+        "items",
+        "totalAmount",
+        "status",
+        "createdAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "A customer inquiry submitted via the Contact page.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Unread", "Read"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized ELDO CAKES administrator account.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/cakes/{cakeId}": {
+      "schema": { "$ref": "#/entities/Cake" },
+      "description": "Public cake catalog managed by store administrators."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Public customer reviews associated with catalog cakes."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer cake orders containing PII, readable only by admins or the authenticated order owner."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer contact inquiries containing PII, readable only by admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Administrator registry for role verification."
+    }
+  }
+}
