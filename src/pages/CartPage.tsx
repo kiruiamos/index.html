@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
-import { onAuthStateChanged, User } from 'firebase/auth';
+import { CheckCircle2, LogOut, Mail, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
+import { onAuthStateChanged, signOut, User } from 'firebase/auth';
 import { auth } from '../lib/firebase';
 import { CartItem, Order, PageRoute } from '../types';
 import { fetchMyOrders, formatKES, placeOrder } from '../services/firestoreService';
 import CakeVisual from '../components/CakeVisual';
+import AuthForm from '../components/AuthForm';
 
 interface CartPageProps {
   cart: CartItem[];
@@ -41,6 +42,7 @@ const CartPage: React.FC<CartPageProps> = ({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
+  const [showAuthCard, setShowAuthCard] = useState(false);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (u) => {
@@ -136,7 +138,7 @@ const CartPage: React.FC<CartPageProps> = ({
                 Order Received &middot; Status: {confirmedOrder.status}
               </p>
               <h1 className="font-display text-3xl text-[#3E2723]">
-                Thank You, {confirmedOrder.customerName}!
+                Asante Sana, {confirmedOrder.customerName}!
               </h1>
             </div>
           </div>
@@ -205,10 +207,49 @@ const CartPage: React.FC<CartPageProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
-      <h1 className="font-display text-4xl text-[#3E2723] mb-2">Your Order Bag</h1>
-      <p className="text-sm text-[#6D4C41] mb-8">
-        Review your cake selections, add a custom inscription, and schedule your Eldoret delivery. Free delivery on orders from {formatKES(FREE_DELIVERY_THRESHOLD)}.
-      </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 className="font-display text-4xl text-[#3E2723] mb-2">Your Order Bag</h1>
+          <p className="text-sm text-[#6D4C41]">
+            Review your cake selections, add a custom inscription, and schedule your Eldoret delivery. Free delivery on orders from {formatKES(FREE_DELIVERY_THRESHOLD)}.
+          </p>
+        </div>
+
+        {user ? (
+          <div className="bg-white rounded-2xl px-4 py-2.5 border border-[#3E2723]/10 flex items-center gap-3 shrink-0">
+            <span className="text-xs text-[#6D4C41]">
+              Signed in as <strong className="text-[#3E2723]">{user.email}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={() => signOut(auth)}
+              className="text-xs font-semibold text-[#E91E63] hover:underline inline-flex items-center gap-1 cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Sign Out</span>
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setShowAuthCard((prev) => !prev)}
+            className="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-[#3E2723]/15 hover:border-[#E91E63] hover:text-[#E91E63] inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Mail className="w-3.5 h-3.5" />
+            <span>{showAuthCard ? 'Hide Sign In' : 'Sign In with Email'}</span>
+          </button>
+        )}
+      </div>
+
+      {!user && showAuthCard && (
+        <div className="max-w-md bg-white rounded-3xl p-6 sm:p-7 border border-[#E91E63]/20 shadow-sm mb-8">
+          <AuthForm
+            title="Customer Account"
+            subtitle="Sign in with email or Google to auto-fill details and track your orders."
+            onSuccess={() => setShowAuthCard(false)}
+          />
+        </div>
+      )}
 
       {cart.length === 0 ? (
         <div className="bg-white rounded-3xl p-12 text-center border border-[#3E2723]/10 shadow-sm mb-12">
@@ -413,7 +454,7 @@ const CartPage: React.FC<CartPageProps> = ({
                 maxLength={150}
                 value={cakeMessage}
                 onChange={(e) => setCakeMessage(e.target.value)}
-                placeholder="e.g., Happy 25th Birthday Neema!"
+                placeholder="e.g., Heri njema ya kuzaliwa, Neema!"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F0] border border-[#3E2723]/15 text-sm focus:outline-none focus:border-[#E91E63]"
               />
             </div>

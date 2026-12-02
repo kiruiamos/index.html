@@ -18,19 +18,19 @@ const TESTIMONIALS = [
     name: 'Faith Chebet',
     role: 'Birthday Host, Elgon View',
     quote:
-      'Ordered a 2kg Raspberry Blush cake for my sister’s 25th. It arrived chilled, delicately piped, and tasted fresh down to the final slice.',
+      'Ordered a 2kg Vanilla Berry Birthday Drip cake for my sister’s 25th. It arrived chilled, delicately piped, and tasted fresh down to the final slice.',
   },
   {
     name: 'Sharon & Kevin Kipchoge',
     role: 'Wedding Couple, Kapsoya',
     quote:
-      'Our three-tier Ivory Rose Deluxe cake stole the reception. The champagne vanilla and lemon curd layers had guests lining up for seconds.',
+      'Our three-tier Kenyan White Rose Deluxe cake stole the reception. The vanilla cream and lemon curd layers had guests lining up for seconds.',
   },
   {
     name: 'Mercy Wanjiku',
     role: 'Events Lead, Eldoret CBD',
     quote:
-      'From Classic office cupcake boxes to Premium chocolate drip cakes, ELDO CAKES delivers consistent quality on time every single week.',
+      'From Classic party cupcake boxes to Kenyan Black Forest Drip cakes, ELDO CAKES delivers consistent quality on time every single week.',
   },
 ];
 
@@ -60,13 +60,13 @@ const HomePage: React.FC<HomePageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center">
             <p className="text-xs font-semibold tracking-wide text-[#C2185B] mb-3">
-              Eldoret Artisanal Patisserie &middot; Baked Fresh Daily
+              Karibu Eldoret &middot; Eldoret Cake House &middot; Tamu Sana
             </p>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] text-[#3E2723] leading-[1.18] mb-5">
               Celebration Cakes Crafted with Heart
             </h1>
             <p className="text-base text-[#6D4C41] leading-relaxed max-w-xl mb-8">
-              Explore 24 handcrafted cakes across Classic, Premium, and Deluxe tiers—tailored for birthdays, weddings, anniversaries, and sweet everyday moments across Eldoret.
+              Explore 24 handcrafted cakes across Classic, Premium, and Deluxe tiers—baked fresh daily in Eldoret for birthdays, weddings, and sweet sherehe moments.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -75,7 +75,7 @@ const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => onNavigate('cakes')}
                 className="btn-gradient px-7 py-3.5 rounded-2xl text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
               >
-                <span>Order Now</span>
+                <span>Agiza Sasa &middot; Order Now</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <a
@@ -105,7 +105,7 @@ const HomePage: React.FC<HomePageProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <h2 className="font-display text-3xl sm:text-4xl text-[#3E2723] mb-2">
-              Signature Featured Cakes
+              Keki Zetu Maarufu &mdash; Featured Cakes
             </h2>
             <p className="text-sm text-[#6D4C41] max-w-xl">
               Our most requested celebration bakes, frosted to order with Rift Valley cream and pure extracts.
@@ -229,10 +229,10 @@ const HomePage: React.FC<HomePageProps> = ({
         <div className="rounded-3xl bg-gradient-to-r from-[#FCE4EC] via-[#F3E5F5] to-[#FFF6D6] border border-[#3E2723]/10 p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h2 className="font-display text-3xl text-[#3E2723] mb-2">
-              Planning a Milestone Celebration?
+              Sherehe Njema Starts Here
             </h2>
             <p className="text-sm text-[#6D4C41] max-w-xl">
-              Order directly from our gallery or message our pastry chefs for custom-sculpted birthday and wedding centerpieces.
+              Karibu! Order directly from our gallery or message our pastry chefs for custom-sculpted birthday and wedding centerpieces.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">

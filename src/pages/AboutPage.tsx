@@ -21,7 +21,7 @@ const CO_OWNERS = [
   {
     name: 'Peter Cheruiyot',
     role: 'Co-Owner & Chocolate Specialist',
-    bio: 'Oversees Belgian cocoa tempering, silky ganache drips, and handcrafted truffle toppings for our chocolate collections.',
+    bio: 'Oversees rich cocoa blending, silky chocolate drips, and hand-rolled chocolate toppings for our chocolate cakes.',
   },
   {
     name: 'Irene Jepkirui',
@@ -53,7 +53,7 @@ const VALUES = [
   },
   {
     icon: Sparkles,
-    title: 'Artisanal Precision',
+    title: 'Handcrafted Care',
     description: 'Balanced sweetness, clean piping, and custom inscriptions crafted with care.',
   },
 ];
@@ -63,12 +63,12 @@ const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch mb-16">
         <div className="lg:col-span-6 flex flex-col justify-center">
-          <p className="text-xs font-semibold text-[#C2185B] mb-2">Our Story &middot; Est. 2019</p>
+          <p className="text-xs font-semibold text-[#C2185B] mb-2">Hadithi Yetu &middot; Our Story &middot; Est. 2019</p>
           <h1 className="font-display text-4xl sm:text-5xl text-[#3E2723] leading-tight mb-5">
             Baking Eldoret&rsquo;s Sweetest Milestones
           </h1>
           <p className="text-sm sm:text-base text-[#6D4C41] leading-relaxed mb-4">
-            Founded in Eldoret by co-owners Amos Kirui, Christine Chebet, Peter Cheruiyot, Irene Jepkirui, and Purity Rotich, ELDO CAKES has grown into the region&rsquo;s go-to patisserie for birthdays, weddings, corporate events, and everyday cravings.
+            Founded in Eldoret by co-owners Amos Kirui, Christine Chebet, Peter Cheruiyot, Irene Jepkirui, and Purity Rotich, ELDO CAKES has grown into the region&rsquo;s favorite cake house for birthdays, weddings, corporate events, and everyday cravings.
           </p>
           <p className="text-sm sm:text-base text-[#6D4C41] leading-relaxed mb-7">
             Together, our team believes great cake should be honest, balanced in sweetness, and tailored to your occasion—whether you choose an approachable Classic sponge or a showstopping three-tier Deluxe wedding centerpiece.
@@ -88,7 +88,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="h-full min-h-[300px] rounded-3xl overflow-hidden border border-[#3E2723]/10 shadow-sm">
             <img
               src={HERO_BAKERY_IMAGE}
-              alt="Inside the ELDO CAKES patisserie kitchen"
+              alt="Inside the ELDO CAKES bakery kitchen"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
@@ -120,7 +120,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
       {/* Co-Owners */}
       <section>
-        <h2 className="font-display text-3xl text-[#3E2723] mb-6">Meet Our Co-Owners</h2>
+        <h2 className="font-display text-3xl text-[#3E2723] mb-6">Wamiliki Wetu &mdash; Meet Our Co-Owners</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {CO_OWNERS.map((member) => (
             <div

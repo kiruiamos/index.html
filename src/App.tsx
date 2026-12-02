@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
+import { X } from 'lucide-react';
+import { onAuthStateChanged, signOut, User } from 'firebase/auth';
+import { auth } from './lib/firebase';
 import { Cake, CakeCategory, CakeSize, CartItem, PageRoute, QualityTier, Review } from './types';
 import { fetchCakes, fetchReviews } from './services/firestoreService';
 import { SEED_CAKES, SEED_REVIEWS } from './data/seedCatalog';
 import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import AuthForm from './components/AuthForm';
 import HomePage from './pages/HomePage';
 import CakesGalleryPage from './pages/CakesGalleryPage';
 import CakeDetailPage from './pages/CakeDetailPage';
@@ -35,6 +39,13 @@ export default function App() {
   const [galleryCategory, setGalleryCategory] = useState<CakeCategory | 'All'>('All');
   const [galleryTier, setGalleryTier] = useState<QualityTier | 'All'>('All');
   const [cart, setCart] = useState<CartItem[]>(loadSavedCart);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [currentUser, setCurrentUser] = useState<User | null>(auth.currentUser);
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (u) => setCurrentUser(u));
+    return () => unsub();
+  }, []);
 
   const loadCatalog = useCallback(async () => {
     try {
@@ -201,7 +212,60 @@ export default function App() {
           )}
         </main>
 
-        <Footer onNavigate={navigateTo} />
+        <Footer onNavigate={navigateTo} onOpenAuth={() => setAuthModalOpen(true)} />
+
+        {authModalOpen && (
+          <div
+            className="fixed inset-0 z-50 bg-[#3E2723]/50 backdrop-blur-xs flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Account sign in"
+          >
+            <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full border border-[#3E2723]/10 shadow-xl relative">
+              <button
+                type="button"
+                onClick={() => setAuthModalOpen(false)}
+                aria-label="Close sign in dialog"
+                className="absolute top-4 right-4 p-2 rounded-xl text-[#6D4C41] hover:bg-[#FFF8F0] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              {currentUser ? (
+                <div className="text-center space-y-4 py-2">
+                  <h2 className="font-display text-3xl text-[#E91E63]">Signed In</h2>
+                  <p className="text-sm text-[#6D4C41]">
+                    Logged in as <strong className="text-[#3E2723]">{currentUser.email}</strong>
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAuthModalOpen(false);
+                        navigateTo('cart');
+                      }}
+                      className="btn-gradient px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer"
+                    >
+                      View Orders &amp; Bag
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await signOut(auth);
+                        setAuthModalOpen(false);
+                      }}
+                      className="px-5 py-2.5 rounded-xl text-sm font-semibold border border-[#3E2723]/15 hover:border-[#E91E63] cursor-pointer"
+                    >
+                      Sign Out
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <AuthForm onSuccess={() => setAuthModalOpen(false)} />
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </ErrorBoundary>
   );

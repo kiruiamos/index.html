@@ -3,8 +3,8 @@ import {
   Check,
   Database,
   Edit2,
-  LogIn,
   LogOut,
+  MailCheck,
   MessageSquare,
   Package,
   Plus,
@@ -12,8 +12,9 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
-import { ADMIN_EMAIL, auth, googleAuthProvider } from '../lib/firebase';
+import { onAuthStateChanged, sendEmailVerification, signOut, User } from 'firebase/auth';
+import { ADMIN_EMAIL, auth } from '../lib/firebase';
+import AuthForm from '../components/AuthForm';
 import {
   CAKE_CATEGORIES,
   Cake,
@@ -32,6 +33,7 @@ import {
   formatKES,
   markMessageStatus,
   seedCatalogToFirestore,
+  syncKenyanCatalogToFirestore,
   updateOrderStatus,
   upsertCake,
 } from '../services/firestoreService';
@@ -82,7 +84,7 @@ const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 }) => {
   const [user, setUser] = useState<User | null>(auth.currentUser);
   const [authLoading, setAuthLoading] = useState(true);
-  const [authError, setAuthError] = useState('');
+  const [verifyNotice, setVerifyNotice] = useState('');
   const [activeTab, setActiveTab] = useState<AdminTab>('cakes');
 
   const [orders, setOrders] = useState<Order[]>([]);
@@ -144,21 +146,29 @@ const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
     }
   }, [isAuthorizedAdmin]);
 
-  const handleSignIn = async () => {
-    setAuthError('');
+  const handleResendVerification = async () => {
+    if (!auth.currentUser) return;
+    setVerifyNotice('');
     try {
-      await signInWithPopup(auth, googleAuthProvider);
+      await sendEmailVerification(auth.currentUser);
+      setVerifyNotice('Verification link sent. Check your inbox, then click Refresh Status.');
     } catch {
-      setAuthError('Google sign-in was cancelled or blocked by your browser.');
+      setVerifyNotice('Please wait a moment before requesting another verification email.');
     }
+  };
+
+  const handleRefreshVerification = async () => {
+    if (!auth.currentUser) return;
+    await auth.currentUser.reload();
+    setUser({ ...auth.currentUser } as User);
   };
 
   const handleSeedNow = async () => {
     setSeeding(true);
     try {
-      await seedCatalogToFirestore();
+      await syncKenyanCatalogToFirestore();
       await onRefreshCatalog();
-      setStatusNote('Catalog synced to Firestore database.');
+      setStatusNote('Kenyan cake varieties synced to Firestore database.');
     } finally {
       setSeeding(false);
     }
@@ -297,25 +307,54 @@ const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
   if (!user) {
     return (
+      <div className="max-w-md mx-auto px-4 py-14 animate-fade-up">
+        <div className="bg-white rounded-3xl p-7 sm:p-8 border border-[#3E2723]/10 shadow-sm">
+          <AuthForm
+            title="Staff & Admin Portal"
+            subtitle={`Sign in with email or Google (${ADMIN_EMAIL}) to manage cakes, orders, and messages.`}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase() && !user.emailVerified) {
+    return (
       <div className="max-w-lg mx-auto px-4 py-16 animate-fade-up">
         <div className="bg-white rounded-3xl p-8 border border-[#3E2723]/10 shadow-sm text-center">
-          <h1 className="font-display text-3xl text-[#E91E63] mb-2">Staff &amp; Admin Portal</h1>
-          <p className="text-sm text-[#6D4C41] mb-6">
-            Sign in with the authorized ELDO CAKES administrator Google account ({ADMIN_EMAIL}) to manage cakes, orders, and customer inquiries.
+          <MailCheck className="w-10 h-10 text-[#E91E63] mx-auto mb-3" />
+          <h1 className="text-xl font-bold text-[#3E2723] mb-2">Verify Your Email Address</h1>
+          <p className="text-sm text-[#6D4C41] mb-5">
+            You signed in as <strong>{user.email}</strong>. Please click the verification link in your inbox so your admin session is verified.
           </p>
-          {authError && (
-            <p className="text-xs font-medium text-[#C2185B] bg-[#FCE4EC] px-3 py-2 rounded-xl mb-4">
-              {authError}
+          {verifyNotice && (
+            <p className="text-xs font-medium text-[#1B5E20] bg-[#E0FBF4] px-3.5 py-2.5 rounded-xl mb-4">
+              {verifyNotice}
             </p>
           )}
-          <button
-            type="button"
-            onClick={handleSignIn}
-            className="btn-gradient px-6 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
-          >
-            <LogIn className="w-4 h-4" />
-            <span>Sign In with Google</span>
-          </button>
+          <div className="flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={handleRefreshVerification}
+              className="btn-gradient px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer"
+            >
+              I&rsquo;ve Verified &mdash; Refresh
+            </button>
+            <button
+              type="button"
+              onClick={handleResendVerification}
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold border border-[#3E2723]/15 hover:border-[#E91E63] cursor-pointer"
+            >
+              Resend Email
+            </button>
+            <button
+              type="button"
+              onClick={() => signOut(auth)}
+              className="px-4 py-2.5 rounded-xl text-sm font-medium text-[#6D4C41] hover:text-[#3E2723] cursor-pointer"
+            >
+              Sign Out
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -358,17 +397,17 @@ const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          {!seededInDb && (
-            <button
-              type="button"
-              disabled={seeding}
-              onClick={handleSeedNow}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#FFD54F] text-[#3E2723] inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Database className="w-3.5 h-3.5" />
-              <span>{seeding ? 'Syncing...' : 'Sync Initial 24 Cakes'}</span>
-            </button>
-          )}
+          <button
+            type="button"
+            disabled={seeding}
+            onClick={handleSeedNow}
+            className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#FFD54F] text-[#3E2723] hover:bg-[#FFCA28] inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Database className="w-3.5 h-3.5" />
+            <span>
+              {seeding ? 'Syncing...' : seededInDb ? 'Load Kenyan Varieties' : 'Sync Initial 24 Cakes'}
+            </span>
+          </button>
           <button
             type="button"
             onClick={() => signOut(auth)}
@@ -570,7 +609,7 @@ const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       </option>
                     ))}
                   </optgroup>
-                  <optgroup label="Patisserie Illustrations">
+                  <optgroup label="Cake Illustrations">
                     {SVG_ILLUSTRATION_PRESETS.map((p) => (
                       <option key={p.key} value={p.key}>
                         {p.label}

@@ -115,10 +115,10 @@ INSERT INTO categories (id, name, description) VALUES
   (1, 'Birthday', 'Festive celebration cakes crafted for birthdays of every age.'),
   (2, 'Wedding', 'Multi-tiered showpieces tailored for unforgettable receptions.'),
   (3, 'Anniversary', 'Romantic flavors with refined floral and metallic finishes.'),
-  (4, 'Cupcakes', 'Boxed gourmet cupcakes piped with signature buttercreams.'),
-  (5, 'Chocolate', 'Rich Belgian and dark cocoa sponges layered with ganache.'),
+  (4, 'Cupcakes', 'Boxed party cupcakes piped with signature buttercreams.'),
+  (5, 'Chocolate', 'Rich Kenyan Black Forest and dark cocoa sponges layered with chocolate cream.'),
   (6, 'Fruit Cakes', 'Bright tropical and Rift Valley berry cakes with light cream.'),
-  (7, 'Custom/Theme Cakes', 'Bespoke sculpted and themed cakes built to your brief.'),
+  (7, 'Custom/Theme Cakes', 'Custom-sculpted and themed cakes built to your brief.'),
   (8, 'Vegan/Eggless', 'Plant-forward and eggless bakes with zero compromise on texture.');
 
 -- Seed Quality Tiers
@@ -127,32 +127,32 @@ INSERT INTO quality_tiers (id, name, description, price_range_label) VALUES
   (2, 'Premium', 'Richer flavors, better decoration, premium ingredients', 'KES 2,000 - 4,500'),
   (3, 'Deluxe', 'Multi-layer, fondant or custom design, imported ingredients', 'KES 5,000 - 15,000');
 
--- Seed 24 Cakes across all categories and tiers
+-- Seed 24 Kenyan Cake Varieties across all categories and tiers
 INSERT INTO cakes (id, name, description, category_id, tier_id, flavor, image_url, is_featured, is_available) VALUES
-  (1, 'Raspberry Blush Macaron Celebration', 'Moist Madagascar vanilla sponge finished with raspberry-blush buttercream, white chocolate drip, and pastel French macarons.', 1, 2, 'Raspberry & Vanilla Bean', '/images/cake_birthday_confetti.jpg', TRUE, TRUE),
-  (2, 'Belgian Truffle Ganache Drip', 'Three-layer dark chocolate fudge cake drenched in glossy 70% Belgian ganache and crowned with hand-rolled cocoa truffles.', 5, 2, 'Dark Belgian Chocolate', '/images/cake_velvet_chocolate.jpg', TRUE, TRUE),
-  (3, 'Rift Valley Berry Mascarpone', 'Airy sponge layered with whipped vanilla mascarpone and topped with fresh glazed strawberries, blueberries, and passionfruit.', 6, 2, 'Strawberry & Passionfruit', '/images/cake_berry_fruit.jpg', TRUE, TRUE),
-  (4, 'Ivory Rose Three-Tier Wedding', 'Hand-sculpted three-tier ivory fondant masterpiece adorned with cascading blush sugar roses and delicate edible gold leaf.', 2, 3, 'Champagne Vanilla & Lemon Curd', '/images/cake_luxury_wedding.jpg', TRUE, TRUE),
-  (5, 'Artisanal Quartet Cupcake Box', 'Assorted gourmet cupcakes swirled with raspberry, soft lavender, mint cream, and sunny lemon frosting topped with fresh berries.', 4, 1, 'Assorted Berry, Lavender & Lemon', '/images/cake_gourmet_cupcakes.jpg', TRUE, TRUE),
-  (6, 'Eldo Grand Berry Tiered Centerpiece', 'Our signature celebration centerpiece pairing raspberry cream and vanilla sponge tiers garnished with fresh berries and gold leaf.', 3, 3, 'Raspberry Rose & Vanilla Cream', '/images/hero_eldo_bakery.jpg', TRUE, TRUE),
-  (7, 'Classic Vanilla Confetti Sponge', 'Light, cheerful everyday birthday cake folded with rainbow sprinkles and smooth whipped vanilla buttercream.', 1, 1, 'Classic Vanilla Sprinkle', 'svg:birthday-confetti', FALSE, TRUE),
-  (8, 'Double Fudge Mocha Loaf', 'Rich espresso-kissed chocolate sponge coated in silky milk chocolate fudge frosting.', 5, 1, 'Chocolate Espresso', 'svg:chocolate-mocha', FALSE, TRUE),
-  (9, 'Pineapple Coconut Sunshine', 'Golden sponge infused with sweet coastal pineapple compote and toasted coconut flakes.', 6, 1, 'Pineapple & Coconut', 'svg:fruit-pineapple', FALSE, TRUE),
-  (10, 'Classic Red Velvet Cream Cheese', 'Tender crimson cocoa crumb paired with tangy whipped cream cheese icing.', 3, 1, 'Red Velvet', 'svg:anniversary-redvelvet', FALSE, TRUE),
-  (11, 'Dozen Vanilla Bean Cupcakes', 'Twelve fluffy vanilla bean cupcakes piped with sunny yellow and blush buttercream rosettes.', 4, 1, 'Madagascar Vanilla', 'svg:cupcakes-sunny', FALSE, TRUE),
-  (12, 'Eggless Banana Walnut Spice', 'Wholesome eggless banana cake lightly spiced with cinnamon and studded with roasted walnuts.', 8, 1, 'Spiced Banana & Walnut', 'svg:vegan-banana', FALSE, TRUE),
-  (13, 'Salted Caramel Pecan Crunch', 'Brown sugar sponge layered with house-made salted caramel, praline buttercream, and toasted pecans.', 1, 2, 'Salted Caramel & Pecan', 'svg:birthday-caramel', FALSE, TRUE),
-  (14, 'Ruby Raspberry Chocolate Mousse', 'Decadent chocolate sponge filled with tart raspberry coulis and airy dark chocolate mousse.', 5, 2, 'Dark Chocolate & Raspberry', 'svg:chocolate-raspberry', FALSE, TRUE),
-  (15, 'Mango Passion Velvet Layer', 'Tropical Eldoret mango mousse and tangy passionfruit curd layered inside light chiffon sponge.', 6, 2, 'Mango & Passionfruit', 'svg:fruit-mango', FALSE, TRUE),
-  (16, 'Lavender Honey Anniversary', 'Delicate culinary lavender sponge drizzled with highland wildflower honey and mascarpone frosting.', 3, 2, 'Lavender & Wildflower Honey', 'svg:anniversary-lavender', FALSE, TRUE),
-  (17, 'Custom Safari Explorer Theme', 'Hand-painted fondant savanna landscape cake customized with edible wildlife toppers for unforgettable kids birthdays.', 7, 2, 'Chocolate & Vanilla Marble', 'svg:custom-safari', FALSE, TRUE),
-  (18, 'Vegan Matcha Pistachio Dream', 'Plant-based ceremonial matcha and pistachio sponge frosted with velvety coconut-pistachio whip.', 8, 2, 'Matcha & Roasted Pistachio', 'svg:vegan-matcha', FALSE, TRUE),
-  (19, 'Bespoke Two-Tier Galaxy Fondant', 'Hand-airbrushed midnight and lavender watercolor fondant cake with spun sugar crystals and metallic accents.', 7, 3, 'Cookies & Cream Belgian Fudge', 'svg:custom-galaxy', FALSE, TRUE),
-  (20, 'Royal Gold Leaf Pearl Wedding', 'Four-tier architectural fondant wedding cake finished with pearl piping, wafer paper florals, and 24k edible gold leaf.', 2, 3, 'Almond Amaretto & White Chocolate', 'svg:wedding-royal', FALSE, TRUE),
-  (21, 'Grand Chocolate Ferrero Tower', 'Multi-layer hazelnut praline sponge enrobed in roasted almond chocolate glaze and hazelnut truffles.', 5, 3, 'Hazelnut Praline Chocolate', 'svg:chocolate-ferrero', FALSE, TRUE),
-  (22, 'Luxury Macaron Cupcake Tower', 'Twenty-four couture cupcakes arranged on a presentation tier topped with French macarons and gold leaf.', 4, 3, 'Strawberry Champagne & Pistachio', 'svg:cupcakes-tower', FALSE, TRUE),
-  (23, 'Couture Sculpted Handbag Cake', 'Custom-carved fondant luxury handbag cake tailored in your chosen colors and monogram.', 7, 3, 'Red Velvet & White Ganache', 'svg:custom-couture', FALSE, TRUE),
-  (24, 'Vegan Belgian Berry Symphony', 'Eggless and dairy-free dark chocolate ganache cake layered with organic raspberry compote and berries.', 8, 3, 'Dairy-Free Dark Chocolate & Berry', 'svg:vegan-berry', FALSE, TRUE);
+  (1, 'Vanilla Berry Birthday Drip', 'Moist Kenyan birthday vanilla sponge layered with whipped pink berry buttercream, sweet white chocolate drip, and pastel almond cookies.', 1, 2, 'Vanilla & Rift Valley Berry', '/images/cake_birthday_confetti.jpg', TRUE, TRUE),
+  (2, 'Kenyan Black Forest Drip', 'Beloved Kenyan bakery classic pairing three dark chocolate sponge layers, cherry syrup, fresh whipped cream, glossy chocolate drip, and cocoa bites.', 5, 2, 'Black Forest Chocolate & Cherry', '/images/cake_velvet_chocolate.jpg', TRUE, TRUE),
+  (3, 'White Forest & Fresh Berry Cake', 'Fluffy white sponge layered with fresh Rift Valley whipped cream, white chocolate curls, glazed strawberries, blueberries, and passionfruit.', 6, 2, 'White Forest & Passionfruit', '/images/cake_berry_fruit.jpg', TRUE, TRUE),
+  (4, 'Kenyan White Rose Wedding Cake', 'Hand-iced three-tier ivory fondant wedding showpiece decorated with cascading blush sugar roses and delicate edible gold leaf.', 2, 3, 'Vanilla Cream & Lemon Curd', '/images/cake_luxury_wedding.jpg', TRUE, TRUE),
+  (5, 'Eldoret Party Cupcake Quartet', 'Assorted freshly baked cupcakes swirled with strawberry, soft lavender, mint cream, and sunny lemon buttercream topped with fresh berries.', 4, 1, 'Strawberry, Mint & Lemon', '/images/cake_gourmet_cupcakes.jpg', TRUE, TRUE),
+  (6, 'Ruracio & Anniversary Berry Centerpiece', 'Our flagship Kenyan celebration cake pairing raspberry cream and Madagascar vanilla sponge tiers garnished with fresh berries and gold leaf.', 3, 3, 'Raspberry Cream & Vanilla', '/images/hero_eldo_bakery.jpg', TRUE, TRUE),
+  (7, 'Classic Kenyan Marble Swirl', 'Light, joyful Kenyan household favorite swirling vanilla and rich cocoa sponge, finished in whipped vanilla buttercream and birthday sprinkles.', 1, 1, 'Vanilla & Cocoa Marble', 'svg:birthday-confetti', FALSE, TRUE),
+  (8, 'Kenyan AA Coffee Mocha Cake', 'Bold Kenyan highland AA espresso-kissed chocolate sponge layered and coated in silky coffee-chocolate fudge frosting.', 5, 1, 'Kenyan AA Coffee & Chocolate', 'svg:chocolate-mocha', FALSE, TRUE),
+  (9, 'Thika Pineapple & Coconut Cake', 'Golden butter sponge filled with sweet Thika pineapple jam, fresh whipped cream, and toasted coastal coconut flakes.', 6, 1, 'Thika Pineapple & Coconut', 'svg:fruit-pineapple', FALSE, TRUE),
+  (10, 'Classic Red Velvet Cream Cheese', 'Tender crimson cocoa crumb paired with tangy whipped cream cheese icing—an all-time Kenyan birthday and anniversary staple.', 3, 1, 'Red Velvet & Cream Cheese', 'svg:anniversary-redvelvet', FALSE, TRUE),
+  (11, 'Kenyan Vanilla & Strawberry Cupcakes', 'Fluffy vanilla cupcakes piped with sunny lemon and strawberry buttercream rosettes for effortless office tea breaks and family gifting.', 4, 1, 'Vanilla & Strawberry', 'svg:cupcakes-sunny', FALSE, TRUE),
+  (12, 'Eggless Kisii Banana Cinnamon Spice', 'Wholesome eggless sweet banana cake lightly spiced with cinnamon and nutmeg, studded with crunchy roasted highland walnuts.', 8, 1, 'Sweet Banana & Cinnamon', 'svg:vegan-banana', FALSE, TRUE),
+  (13, 'Amarula & Salted Caramel Crunch', 'Warm brown-sugar sponge brushed with creamy Amarula-inspired caramel glaze, nutty buttercream, and roasted Kenyan macadamia crunch.', 1, 2, 'Salted Caramel & Macadamia', 'svg:birthday-caramel', FALSE, TRUE),
+  (14, 'Chocolate Passion & Berry Mousse', 'Rich chocolate sponge filled with bright Kenyan passionfruit curd, raspberry jam, and airy whipped cocoa cream.', 5, 2, 'Dark Chocolate & Passionfruit', 'svg:chocolate-raspberry', FALSE, TRUE),
+  (15, 'Kenyan Mango & Passionfruit Layer', 'Sun-ripened coastal mango cream and zesty Rift Valley passionfruit curd layered inside soft golden vanilla sponge.', 6, 2, 'Coastal Mango & Passionfruit', 'svg:fruit-mango', FALSE, TRUE),
+  (16, 'Kenyan Carrot, Walnut & Cream Cheese', 'Moist spiced highland carrot cake packed with sweet pineapple bits and roasted walnuts, wrapped in honey cream cheese icing.', 3, 2, 'Spiced Carrot & Honey Cream', 'svg:anniversary-lavender', FALSE, TRUE),
+  (17, 'Maasai Mara Safari Theme Cake', 'Hand-decorated fondant savanna landscape cake customized with edible wildlife toppers and your child’s personalized age plaque.', 7, 2, 'Chocolate & Vanilla Marble', 'svg:custom-safari', FALSE, TRUE),
+  (18, 'Eggless Cookies & Cream Dream', 'Plant-based cocoa and vanilla sponge frosted with velvety coconut-cream whip and crushed dark chocolate sandwich cookies.', 8, 2, 'Eggless Cookies & Cream', 'svg:vegan-matcha', FALSE, TRUE),
+  (19, 'Moi University Graduation Tier', 'Two-tier custom fondant graduation cake finished in your faculty colors, crowned with an edible mortarboard cap, scroll, and banner.', 7, 3, 'Cookies & Cream Fudge', 'svg:custom-galaxy', FALSE, TRUE),
+  (20, 'Traditional Kenyan Rich Fruit Wedding', 'Four-tier aged spiced Kenyan fruitcake rich with soaked raisins and citrus peel, sealed in almond paste, ivory fondant, and 24k gold leaf.', 2, 3, 'Aged Spiced Kenyan Fruitcake', 'svg:wedding-royal', FALSE, TRUE),
+  (21, 'Double Chocolate & Macadamia Tower', 'Multi-layer roasted Kenyan macadamia and cocoa sponge coated in crunchy almond-chocolate glaze and whole caramelized nuts.', 5, 3, 'Roasted Macadamia & Chocolate', 'svg:chocolate-ferrero', FALSE, TRUE),
+  (22, 'Ruracio & Bridal Cupcake Tower', 'Twenty-four handcrafted cupcakes arranged on a tall presentation stand topped with fresh strawberries, cream swirls, and gold leaf.', 4, 3, 'Strawberry Cream & Vanilla', 'svg:cupcakes-tower', FALSE, TRUE),
+  (23, 'Kitenge & Kenyan Heritage Theme Cake', 'Custom-carved fondant celebration cake painted with vibrant East African Kitenge patterns tailored in your chosen colors and monogram.', 7, 3, 'Red Velvet & White Chocolate Glaze', 'svg:custom-couture', FALSE, TRUE),
+  (24, 'Vegan Coconut, Cocoa & Berry Cake', 'Eggless and dairy-free dark chocolate glaze cake layered with rich Mombasa coconut cream, berry jam, and fresh seasonal fruit.', 8, 3, 'Dairy-Free Cocoa, Coconut & Berry', 'svg:vegan-berry', FALSE, TRUE);
 
 INSERT INTO cake_sizes (cake_id, size_label, price) VALUES
   (1, '1kg', 2600.00), (1, '2kg', 4200.00),

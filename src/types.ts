@@ -136,7 +136,7 @@ export const QUALITY_TIERS: {
   {
     name: 'Premium',
     tagline: 'Elevated Celebrations',
-    description: 'Richer flavor pairings, artisanal ganache drips, macarons, and refined piping.',
+    description: 'Richer flavor pairings, glossy chocolate glaze drips, sweet toppings, and neat piping.',
     rangeLabel: 'KES 2,000 – 4,500',
     accentHex: '#B388FF',
     surfaceClass: 'bg-[#F3ECFF] border-[#B388FF]',

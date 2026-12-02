@@ -100,6 +100,91 @@ export async function seedCatalogToFirestore(): Promise<void> {
   }
 }
 
+export async function syncKenyanCatalogToFirestore(): Promise<void> {
+  try {
+    const [existingCakesSnap, existingReviewsSnap] = await Promise.all([
+      getDocs(collection(db, 'cakes')),
+      getDocs(collection(db, 'reviews')),
+    ]);
+
+    const existingCakeTimestamps = new Map<string, unknown>();
+    existingCakesSnap.docs.forEach((d) => {
+      const data = d.data();
+      if (data.createdAt) {
+        existingCakeTimestamps.set(d.id, data.createdAt);
+      }
+    });
+
+    const existingReviewTimestamps = new Map<string, unknown>();
+    existingReviewsSnap.docs.forEach((d) => {
+      const data = d.data();
+      if (data.createdAt) {
+        existingReviewTimestamps.set(d.id, data.createdAt);
+      }
+    });
+
+    const batch = writeBatch(db);
+    for (const cake of SEED_CAKES) {
+      const ref = doc(db, 'cakes', cake.id);
+      const prevCreatedAt = existingCakeTimestamps.get(cake.id);
+      if (prevCreatedAt) {
+        batch.set(ref, {
+          name: cake.name,
+          description: cake.description,
+          category: cake.category,
+          tier: cake.tier,
+          flavor: cake.flavor,
+          imageUrl: cake.imageUrl,
+          sizes: cake.sizes,
+          minPrice: cake.minPrice,
+          maxPrice: cake.maxPrice,
+          isFeatured: cake.isFeatured,
+          isAvailable: cake.isAvailable,
+          avgRating: cake.avgRating,
+          reviewCount: cake.reviewCount,
+          createdAt: prevCreatedAt,
+          updatedAt: serverTimestamp(),
+        });
+      } else {
+        batch.set(ref, {
+          name: cake.name,
+          description: cake.description,
+          category: cake.category,
+          tier: cake.tier,
+          flavor: cake.flavor,
+          imageUrl: cake.imageUrl,
+          sizes: cake.sizes,
+          minPrice: cake.minPrice,
+          maxPrice: cake.maxPrice,
+          isFeatured: cake.isFeatured,
+          isAvailable: cake.isAvailable,
+          avgRating: cake.avgRating,
+          reviewCount: cake.reviewCount,
+          createdAt: serverTimestamp(),
+        });
+      }
+    }
+
+    for (const review of SEED_REVIEWS) {
+      const rRef = doc(db, 'reviews', review.id);
+      const prevCreatedAt = existingReviewTimestamps.get(review.id);
+      batch.set(rRef, {
+        cakeId: review.cakeId,
+        cakeName: review.cakeName,
+        reviewerName: review.reviewerName,
+        rating: review.rating,
+        comment: review.comment,
+        userId: null,
+        createdAt: prevCreatedAt ?? serverTimestamp(),
+      });
+    }
+
+    await batch.commit();
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, 'cakes');
+  }
+}
+
 export async function upsertCake(
   cakeData: Omit<Cake, 'id' | 'minPrice' | 'maxPrice' | 'avgRating' | 'reviewCount' | 'createdAt'>,
   existingCake?: Cake

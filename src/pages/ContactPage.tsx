@@ -50,7 +50,7 @@ const ContactPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
       <div className="max-w-2xl mb-10">
-        <h1 className="font-display text-4xl text-[#3E2723] mb-2">Contact Us</h1>
+        <h1 className="font-display text-4xl text-[#3E2723] mb-2">Wasiliana Nasi &middot; Contact Us</h1>
         <p className="text-sm text-[#6D4C41]">
           Questions about custom wedding tiers, dietary allergies, or same-week orders? Send us a message or visit our Eldoret bakery.
         </p>
@@ -62,7 +62,7 @@ const ContactPage: React.FC = () => {
           {sent ? (
             <div className="py-8 text-center">
               <CheckCircle2 className="w-10 h-10 text-[#00BFA5] mx-auto mb-3" />
-              <h2 className="text-xl font-bold text-[#3E2723] mb-2">Message Received!</h2>
+              <h2 className="text-xl font-bold text-[#3E2723] mb-2">Asante! Message Received</h2>
               <p className="text-sm text-[#6D4C41] mb-6">
                 Thank you for contacting ELDO CAKES. Our bakery coordinator will reply to your email shortly.
               </p>

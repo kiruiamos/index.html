@@ -3,16 +3,17 @@ import { PageRoute } from '../types';
 
 interface FooterProps {
   onNavigate: (page: PageRoute) => void;
+  onOpenAuth: () => void;
 }
 
-const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAuth }) => {
   return (
     <footer className="bg-[#3E2723] text-[#FFF8F0] mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
         <div className="md:col-span-2">
           <div className="font-display text-3xl text-[#FFD54F] mb-3">ELDO CAKES</div>
           <p className="text-sm text-[#FFF8F0]/80 max-w-md leading-relaxed">
-            Baked fresh daily in Eldoret using Rift Valley dairy, highland berries, and fine Belgian chocolate. From everyday Classic sponges to sculpted Deluxe wedding tiers.
+            Tamu sana! Baked fresh daily in Eldoret using Rift Valley dairy, highland berries, and fine Belgian chocolate. From everyday Classic sponges to sculpted Deluxe wedding tiers.
           </p>
         </div>
 
@@ -66,6 +67,9 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FFF8F0]/65">
           <p>&copy; {new Date().getFullYear()} ELDO CAKES. Handcrafted in Eldoret, Kenya.</p>
           <div className="flex items-center gap-6">
+            <button type="button" onClick={onOpenAuth} className="hover:text-[#FFF8F0] transition-colors cursor-pointer">
+              Account Sign In
+            </button>
             <button type="button" onClick={() => onNavigate('cart')} className="hover:text-[#FFF8F0] transition-colors cursor-pointer">
               Order Bag
             </button>

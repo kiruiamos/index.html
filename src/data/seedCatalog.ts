@@ -3,38 +3,38 @@ import { Cake, Review } from '../types';
 export const HERO_BAKERY_IMAGE = '/src/assets/images/hero_eldo_bakery_1796185558893.jpg';
 
 export const PHOTO_ASSET_PRESETS: { label: string; url: string }[] = [
-  { label: 'Birthday Blush Macaron Photo', url: '/src/assets/images/cake_birthday_confetti_1796185560939.jpg' },
-  { label: 'Belgian Chocolate Drip Photo', url: '/src/assets/images/cake_velvet_chocolate_1796185558519.jpg' },
-  { label: 'Fresh Berry Fruit Sponge Photo', url: '/src/assets/images/cake_berry_fruit_1796185559567.jpg' },
-  { label: 'Three-Tier Rose Wedding Photo', url: '/src/assets/images/cake_luxury_wedding_1796185559797.jpg' },
-  { label: 'Artisanal Cupcake Platter Photo', url: '/src/assets/images/cake_gourmet_cupcakes_1796185561093.jpg' },
-  { label: 'Grand Berry Centerpiece Photo', url: HERO_BAKERY_IMAGE },
+  { label: 'Vanilla Berry Birthday Drip Photo', url: '/src/assets/images/cake_birthday_confetti_1796185560939.jpg' },
+  { label: 'Kenyan Black Forest Drip Photo', url: '/src/assets/images/cake_velvet_chocolate_1796185558519.jpg' },
+  { label: 'White Forest & Fresh Berry Photo', url: '/src/assets/images/cake_berry_fruit_1796185559567.jpg' },
+  { label: 'Kenyan White Rose Wedding Photo', url: '/src/assets/images/cake_luxury_wedding_1796185559797.jpg' },
+  { label: 'Eldoret Party Cupcakes Photo', url: '/src/assets/images/cake_gourmet_cupcakes_1796185561093.jpg' },
+  { label: 'Ruracio Berry Centerpiece Photo', url: HERO_BAKERY_IMAGE },
 ];
 
 export const SVG_ILLUSTRATION_PRESETS: { label: string; key: string }[] = [
-  { label: 'Confetti Celebration Illustration', key: 'svg:birthday-confetti' },
-  { label: 'Chocolate Mocha Illustration', key: 'svg:chocolate-mocha' },
-  { label: 'Pineapple Sunshine Illustration', key: 'svg:fruit-pineapple' },
-  { label: 'Red Velvet Illustration', key: 'svg:anniversary-redvelvet' },
-  { label: 'Vanilla Cupcakes Illustration', key: 'svg:cupcakes-sunny' },
-  { label: 'Spiced Banana Walnut Illustration', key: 'svg:vegan-banana' },
-  { label: 'Salted Caramel Pecan Illustration', key: 'svg:birthday-caramel' },
-  { label: 'Ruby Raspberry Mousse Illustration', key: 'svg:chocolate-raspberry' },
-  { label: 'Mango Passion Velvet Illustration', key: 'svg:fruit-mango' },
-  { label: 'Lavender Honey Illustration', key: 'svg:anniversary-lavender' },
-  { label: 'Safari Explorer Theme Illustration', key: 'svg:custom-safari' },
-  { label: 'Matcha Pistachio Vegan Illustration', key: 'svg:vegan-matcha' },
+  { label: 'Kenyan Marble Swirl Illustration', key: 'svg:birthday-confetti' },
+  { label: 'Kenyan AA Coffee Mocha Illustration', key: 'svg:chocolate-mocha' },
+  { label: 'Thika Pineapple & Coconut Illustration', key: 'svg:fruit-pineapple' },
+  { label: 'Red Velvet Cream Cheese Illustration', key: 'svg:anniversary-redvelvet' },
+  { label: 'Vanilla & Strawberry Cupcakes Illustration', key: 'svg:cupcakes-sunny' },
+  { label: 'Eggless Kisii Banana Spice Illustration', key: 'svg:vegan-banana' },
+  { label: 'Amarula Caramel Crunch Illustration', key: 'svg:birthday-caramel' },
+  { label: 'Chocolate Passion Berry Illustration', key: 'svg:chocolate-raspberry' },
+  { label: 'Kenyan Mango Passion Illustration', key: 'svg:fruit-mango' },
+  { label: 'Kenyan Carrot & Walnut Illustration', key: 'svg:anniversary-lavender' },
+  { label: 'Maasai Mara Safari Theme Illustration', key: 'svg:custom-safari' },
+  { label: 'Eggless Cookies & Cream Illustration', key: 'svg:vegan-matcha' },
 ];
 
 export const SEED_CAKES: Cake[] = [
   {
     id: 'cake-01',
-    name: 'Raspberry Blush Macaron Celebration',
+    name: 'Vanilla Berry Birthday Drip',
     description:
-      'Moist Madagascar vanilla bean sponge finished with silky raspberry-blush buttercream, white chocolate ganache drip, and pastel French macarons.',
+      'Moist Kenyan birthday vanilla sponge layered with whipped pink berry buttercream, sweet white chocolate drip, and pastel almond cookies.',
     category: 'Birthday',
     tier: 'Premium',
-    flavor: 'Raspberry & Vanilla Bean',
+    flavor: 'Vanilla & Rift Valley Berry',
     imageUrl: '/src/assets/images/cake_birthday_confetti_1796185560939.jpg',
     sizes: [
       { label: '1kg', price: 2600 },
@@ -45,16 +45,16 @@ export const SEED_CAKES: Cake[] = [
     isFeatured: true,
     isAvailable: true,
     avgRating: 4.9,
-    reviewCount: 3,
+    reviewCount: 2,
   },
   {
     id: 'cake-02',
-    name: 'Belgian Truffle Ganache Drip',
+    name: 'Kenyan Black Forest Drip',
     description:
-      'Three-layer dark chocolate fudge sponge drenched in glossy 70% Belgian ganache and crowned with hand-rolled cocoa truffles and chocolate shards.',
+      'Beloved Kenyan bakery classic pairing three dark chocolate sponge layers, cherry syrup, fresh whipped cream, glossy chocolate drip, and cocoa bites.',
     category: 'Chocolate',
     tier: 'Premium',
-    flavor: 'Dark Belgian Chocolate',
+    flavor: 'Black Forest Chocolate & Cherry',
     imageUrl: '/src/assets/images/cake_velvet_chocolate_1796185558519.jpg',
     sizes: [
       { label: '1kg', price: 2500 },
@@ -65,16 +65,16 @@ export const SEED_CAKES: Cake[] = [
     isFeatured: true,
     isAvailable: true,
     avgRating: 4.9,
-    reviewCount: 2,
+    reviewCount: 1,
   },
   {
     id: 'cake-03',
-    name: 'Rift Valley Berry Mascarpone',
+    name: 'White Forest & Fresh Berry Cake',
     description:
-      'Airy golden sponge layered with whipped vanilla mascarpone cream and topped with fresh glazed strawberries, blueberries, and passionfruit.',
+      'Fluffy white sponge layered with fresh Rift Valley whipped cream, white chocolate curls, glazed strawberries, blueberries, and passionfruit.',
     category: 'Fruit Cakes',
     tier: 'Premium',
-    flavor: 'Strawberry & Passionfruit',
+    flavor: 'White Forest & Passionfruit',
     imageUrl: '/src/assets/images/cake_berry_fruit_1796185559567.jpg',
     sizes: [
       { label: '1kg', price: 2400 },
@@ -84,17 +84,17 @@ export const SEED_CAKES: Cake[] = [
     maxPrice: 3900,
     isFeatured: true,
     isAvailable: true,
-    avgRating: 4.8,
-    reviewCount: 2,
+    avgRating: 4.9,
+    reviewCount: 1,
   },
   {
     id: 'cake-04',
-    name: 'Ivory Rose Three-Tier Wedding',
+    name: 'Kenyan White Rose Wedding Cake',
     description:
-      'Hand-sculpted three-tier ivory fondant wedding showpiece adorned with cascading blush sugar roses and delicate 24k edible gold leaf.',
+      'Hand-iced three-tier ivory fondant wedding showpiece decorated with cascading blush sugar roses and delicate edible gold leaf.',
     category: 'Wedding',
     tier: 'Deluxe',
-    flavor: 'Champagne Vanilla & Lemon Curd',
+    flavor: 'Vanilla Cream & Lemon Curd',
     imageUrl: '/src/assets/images/cake_luxury_wedding_1796185559797.jpg',
     sizes: [
       { label: '3kg', price: 8500 },
@@ -105,16 +105,16 @@ export const SEED_CAKES: Cake[] = [
     isFeatured: true,
     isAvailable: true,
     avgRating: 5.0,
-    reviewCount: 2,
+    reviewCount: 1,
   },
   {
     id: 'cake-05',
-    name: 'Artisanal Quartet Cupcake Box',
+    name: 'Eldoret Party Cupcake Quartet',
     description:
-      'Assorted gourmet cupcakes swirled with raspberry pink, soft lavender, mint cream, and sunny lemon buttercream topped with berries and macarons.',
+      'Assorted freshly baked cupcakes swirled with strawberry, soft lavender, mint cream, and sunny lemon buttercream topped with fresh berries.',
     category: 'Cupcakes',
     tier: 'Classic',
-    flavor: 'Berry, Lavender & Lemon',
+    flavor: 'Strawberry, Mint & Lemon',
     imageUrl: '/src/assets/images/cake_gourmet_cupcakes_1796185561093.jpg',
     sizes: [
       { label: 'Box of 6', price: 950 },
@@ -125,16 +125,16 @@ export const SEED_CAKES: Cake[] = [
     isFeatured: true,
     isAvailable: true,
     avgRating: 4.8,
-    reviewCount: 2,
+    reviewCount: 1,
   },
   {
     id: 'cake-06',
-    name: 'Eldo Grand Berry Tiered Centerpiece',
+    name: 'Ruracio & Anniversary Berry Centerpiece',
     description:
-      'Our flagship celebration cake pairing raspberry cream and Madagascar vanilla sponge tiers garnished with fresh berries and gold leaf.',
+      'Our flagship Kenyan celebration cake pairing raspberry cream and Madagascar vanilla sponge tiers garnished with fresh berries and gold leaf.',
     category: 'Anniversary',
     tier: 'Deluxe',
-    flavor: 'Raspberry Rose & Vanilla Cream',
+    flavor: 'Raspberry Cream & Vanilla',
     imageUrl: HERO_BAKERY_IMAGE,
     sizes: [
       { label: '2kg', price: 5800 },
@@ -145,16 +145,16 @@ export const SEED_CAKES: Cake[] = [
     isFeatured: true,
     isAvailable: true,
     avgRating: 5.0,
-    reviewCount: 1,
+    reviewCount: 0,
   },
   {
     id: 'cake-07',
-    name: 'Classic Vanilla Confetti Sponge',
+    name: 'Classic Kenyan Marble Swirl',
     description:
-      'Light, joyful everyday birthday cake folded with rainbow sugar sprinkles and coated in smooth whipped vanilla buttercream.',
+      'Light, joyful Kenyan household favorite swirling vanilla and rich cocoa sponge, finished in whipped vanilla buttercream and birthday sprinkles.',
     category: 'Birthday',
     tier: 'Classic',
-    flavor: 'Classic Vanilla Sprinkle',
+    flavor: 'Vanilla & Cocoa Marble',
     imageUrl: 'svg:birthday-confetti',
     sizes: [
       { label: '1kg', price: 1350 },
@@ -164,17 +164,17 @@ export const SEED_CAKES: Cake[] = [
     maxPrice: 1800,
     isFeatured: false,
     isAvailable: true,
-    avgRating: 4.6,
-    reviewCount: 1,
+    avgRating: 4.7,
+    reviewCount: 0,
   },
   {
     id: 'cake-08',
-    name: 'Double Fudge Mocha Cake',
+    name: 'Kenyan AA Coffee Mocha Cake',
     description:
-      'Rich Kenyan AA espresso-kissed chocolate sponge layered and coated in silky milk chocolate fudge frosting.',
+      'Bold Kenyan highland AA espresso-kissed chocolate sponge layered and coated in silky coffee-chocolate fudge frosting.',
     category: 'Chocolate',
     tier: 'Classic',
-    flavor: 'Chocolate Espresso',
+    flavor: 'Kenyan AA Coffee & Chocolate',
     imageUrl: 'svg:chocolate-mocha',
     sizes: [
       { label: '1kg', price: 1450 },
@@ -184,17 +184,17 @@ export const SEED_CAKES: Cake[] = [
     maxPrice: 1800,
     isFeatured: false,
     isAvailable: true,
-    avgRating: 4.7,
-    reviewCount: 1,
+    avgRating: 4.8,
+    reviewCount: 0,
   },
   {
     id: 'cake-09',
-    name: 'Pineapple Coconut Sunshine',
+    name: 'Thika Pineapple & Coconut Cake',
     description:
-      'Golden butter sponge infused with sweet coastal pineapple compote, cream chantilly, and toasted coconut flakes.',
+      'Golden butter sponge filled with sweet Thika pineapple jam, fresh whipped cream, and toasted coastal coconut flakes.',
     category: 'Fruit Cakes',
     tier: 'Classic',
-    flavor: 'Pineapple & Coconut',
+    flavor: 'Thika Pineapple & Coconut',
     imageUrl: 'svg:fruit-pineapple',
     sizes: [
       { label: '1kg', price: 1200 },
@@ -204,17 +204,17 @@ export const SEED_CAKES: Cake[] = [
     maxPrice: 1650,
     isFeatured: false,
     isAvailable: true,
-    avgRating: 4.5,
+    avgRating: 4.6,
     reviewCount: 0,
   },
   {
     id: 'cake-10',
     name: 'Classic Red Velvet Cream Cheese',
     description:
-      'Tender crimson cocoa crumb paired with tangy whipped cream cheese icing and delicate red velvet crumb borders.',
+      'Tender crimson cocoa crumb paired with tangy whipped cream cheese icing—an all-time Kenyan birthday and anniversary staple.',
     category: 'Anniversary',
     tier: 'Classic',
-    flavor: 'Red Velvet',
+    flavor: 'Red Velvet & Cream Cheese',
     imageUrl: 'svg:anniversary-redvelvet',
     sizes: [
       { label: '1kg', price: 1500 },
@@ -224,17 +224,17 @@ export const SEED_CAKES: Cake[] = [
     maxPrice: 1800,
     isFeatured: false,
     isAvailable: true,
-    avgRating: 4.8,
-    reviewCount: 1,
+    avgRating: 4.9,
+    reviewCount: 0,
   },
   {
     id: 'cake-11',
-    name: 'Sunny Vanilla Bean Cupcakes',
+    name: 'Kenyan Vanilla & Strawberry Cupcakes',
     description:
-      'Fluffy Madagascar vanilla bean cupcakes piped with sunny yellow and raspberry buttercream rosettes for effortless gifting.',
+      'Fluffy vanilla cupcakes piped with sunny lemon and strawberry buttercream rosettes for effortless office tea breaks and family gifting.',
     category: 'Cupcakes',
     tier: 'Classic',
-    flavor: 'Madagascar Vanilla',
+    flavor: 'Vanilla & Strawberry',
     imageUrl: 'svg:cupcakes-sunny',
     sizes: [
       { label: 'Box of 6', price: 800 },
@@ -249,12 +249,12 @@ export const SEED_CAKES: Cake[] = [
   },
   {
     id: 'cake-12',
-    name: 'Eggless Banana Walnut Spice',
+    name: 'Eggless Kisii Banana Cinnamon Spice',
     description:
-      'Wholesome eggless banana cake lightly spiced with Ceylon cinnamon, nutmeg, and studded with roasted highland walnuts.',
+      'Wholesome eggless sweet banana cake lightly spiced with cinnamon and nutmeg, studded with crunchy roasted highland walnuts.',
     category: 'Vegan/Eggless',
     tier: 'Classic',
-    flavor: 'Spiced Banana & Walnut',
+    flavor: 'Sweet Banana & Cinnamon',
     imageUrl: 'svg:vegan-banana',
     sizes: [
       { label: '1kg', price: 1400 },
@@ -269,12 +269,12 @@ export const SEED_CAKES: Cake[] = [
   },
   {
     id: 'cake-13',
-    name: 'Salted Caramel Pecan Crunch',
+    name: 'Amarula & Salted Caramel Crunch',
     description:
-      'Warm brown-sugar sponge layered with house-made sea-salted caramel, praline buttercream, and caramelized pecans.',
+      'Warm brown-sugar sponge brushed with creamy Amarula-inspired caramel glaze, nutty buttercream, and roasted Kenyan macadamia crunch.',
     category: 'Birthday',
     tier: 'Premium',
-    flavor: 'Salted Caramel & Pecan',
+    flavor: 'Salted Caramel & Macadamia',
     imageUrl: 'svg:birthday-caramel',
     sizes: [
       { label: '1kg', price: 2300 },
@@ -285,16 +285,16 @@ export const SEED_CAKES: Cake[] = [
     isFeatured: false,
     isAvailable: true,
     avgRating: 4.9,
-    reviewCount: 1,
+    reviewCount: 0,
   },
   {
     id: 'cake-14',
-    name: 'Ruby Raspberry Chocolate Mousse',
+    name: 'Chocolate Passion & Berry Mousse',
     description:
-      'Decadent chocolate sponge filled with bright raspberry coulis and airy dark chocolate mousse under a ruby glaze.',
+      'Rich chocolate sponge filled with bright Kenyan passionfruit curd, raspberry jam, and airy whipped cocoa cream.',
     category: 'Chocolate',
     tier: 'Premium',
-    flavor: 'Dark Chocolate & Raspberry',
+    flavor: 'Dark Chocolate & Passionfruit',
     imageUrl: 'svg:chocolate-raspberry',
     sizes: [
       { label: '1kg', price: 2700 },
@@ -309,12 +309,12 @@ export const SEED_CAKES: Cake[] = [
   },
   {
     id: 'cake-15',
-    name: 'Mango Passion Velvet Layer',
+    name: 'Kenyan Mango & Passionfruit Layer',
     description:
-      'Sun-ripened mango mousse and zesty Kenyan passionfruit curd layered inside feather-light vanilla chiffon sponge.',
+      'Sun-ripened coastal mango cream and zesty Rift Valley passionfruit curd layered inside soft golden vanilla sponge.',
     category: 'Fruit Cakes',
     tier: 'Premium',
-    flavor: 'Mango & Passionfruit',
+    flavor: 'Coastal Mango & Passionfruit',
     imageUrl: 'svg:fruit-mango',
     sizes: [
       { label: '1kg', price: 2200 },
@@ -329,12 +329,12 @@ export const SEED_CAKES: Cake[] = [
   },
   {
     id: 'cake-16',
-    name: 'Lavender Honey Anniversary',
+    name: 'Kenyan Carrot, Walnut & Cream Cheese',
     description:
-      'Delicate culinary lavender sponge drizzled with wildflower honey and wrapped in whipped honey-mascarpone frosting.',
+      'Moist spiced highland carrot cake packed with sweet pineapple bits and roasted walnuts, wrapped in honey cream cheese icing.',
     category: 'Anniversary',
     tier: 'Premium',
-    flavor: 'Lavender & Wildflower Honey',
+    flavor: 'Spiced Carrot & Honey Cream',
     imageUrl: 'svg:anniversary-lavender',
     sizes: [
       { label: '1kg', price: 2600 },
@@ -345,13 +345,13 @@ export const SEED_CAKES: Cake[] = [
     isFeatured: false,
     isAvailable: true,
     avgRating: 4.9,
-    reviewCount: 1,
+    reviewCount: 0,
   },
   {
     id: 'cake-17',
-    name: 'Custom Safari Explorer Theme',
+    name: 'Maasai Mara Safari Theme Cake',
     description:
-      'Hand-painted fondant savanna landscape cake customized with edible wildlife toppers and personalized age plaque.',
+      'Hand-decorated fondant savanna landscape cake customized with edible wildlife toppers and your child’s personalized age plaque.',
     category: 'Custom/Theme Cakes',
     tier: 'Premium',
     flavor: 'Chocolate & Vanilla Marble',
@@ -369,12 +369,12 @@ export const SEED_CAKES: Cake[] = [
   },
   {
     id: 'cake-18',
-    name: 'Vegan Matcha Pistachio Dream',
+    name: 'Eggless Cookies & Cream Dream',
     description:
-      'Plant-based ceremonial matcha and pistachio sponge frosted with velvety coconut-pistachio whip and crushed pistachios.',
+      'Plant-based cocoa and vanilla sponge frosted with velvety coconut-cream whip and crushed dark chocolate sandwich cookies.',
     category: 'Vegan/Eggless',
     tier: 'Premium',
-    flavor: 'Matcha & Roasted Pistachio',
+    flavor: 'Eggless Cookies & Cream',
     imageUrl: 'svg:vegan-matcha',
     sizes: [
       { label: '1kg', price: 2500 },
@@ -389,12 +389,12 @@ export const SEED_CAKES: Cake[] = [
   },
   {
     id: 'cake-19',
-    name: 'Bespoke Two-Tier Galaxy Fondant',
+    name: 'Moi University Graduation Tier',
     description:
-      'Hand-airbrushed midnight and soft lavender watercolor fondant cake crowned with spun sugar crystals and silver accents.',
+      'Two-tier custom fondant graduation cake finished in your faculty colors, crowned with an edible mortarboard cap, scroll, and banner.',
     category: 'Custom/Theme Cakes',
     tier: 'Deluxe',
-    flavor: 'Cookies & Cream Belgian Fudge',
+    flavor: 'Cookies & Cream Fudge',
     imageUrl: 'svg:custom-galaxy',
     sizes: [
       { label: '2kg', price: 5400 },
@@ -409,12 +409,12 @@ export const SEED_CAKES: Cake[] = [
   },
   {
     id: 'cake-20',
-    name: 'Royal Gold Leaf Pearl Wedding',
+    name: 'Traditional Kenyan Rich Fruit Wedding',
     description:
-      'Four-tier architectural fondant wedding cake finished with pearl piping, wafer-paper blossoms, and 24k edible gold leaf.',
+      'Four-tier aged spiced Kenyan fruitcake rich with soaked raisins and citrus peel, sealed in almond paste, ivory fondant, and 24k gold leaf.',
     category: 'Wedding',
     tier: 'Deluxe',
-    flavor: 'Almond & White Chocolate',
+    flavor: 'Aged Spiced Kenyan Fruitcake',
     imageUrl: 'svg:wedding-royal',
     sizes: [
       { label: '4kg', price: 10500 },
@@ -429,12 +429,12 @@ export const SEED_CAKES: Cake[] = [
   },
   {
     id: 'cake-21',
-    name: 'Grand Chocolate Hazelnut Tower',
+    name: 'Double Chocolate & Macadamia Tower',
     description:
-      'Multi-layer roasted hazelnut praline sponge enrobed in Ferrero-style almond chocolate glaze and whole hazelnut truffles.',
+      'Multi-layer roasted Kenyan macadamia and cocoa sponge coated in crunchy almond-chocolate glaze and whole caramelized nuts.',
     category: 'Chocolate',
     tier: 'Deluxe',
-    flavor: 'Hazelnut Praline Chocolate',
+    flavor: 'Roasted Macadamia & Chocolate',
     imageUrl: 'svg:chocolate-ferrero',
     sizes: [
       { label: '2kg', price: 5200 },
@@ -449,12 +449,12 @@ export const SEED_CAKES: Cake[] = [
   },
   {
     id: 'cake-22',
-    name: 'Luxury Macaron Cupcake Tower',
+    name: 'Ruracio & Bridal Cupcake Tower',
     description:
-      'Twenty-four couture cupcakes arranged on a presentation tier topped with handmade French macarons and gold leaf.',
+      'Twenty-four handcrafted cupcakes arranged on a tall presentation stand topped with fresh strawberries, cream swirls, and gold leaf.',
     category: 'Cupcakes',
     tier: 'Deluxe',
-    flavor: 'Strawberry Cream & Pistachio',
+    flavor: 'Strawberry Cream & Vanilla',
     imageUrl: 'svg:cupcakes-tower',
     sizes: [
       { label: '24 Cupcakes', price: 5500 },
@@ -469,12 +469,12 @@ export const SEED_CAKES: Cake[] = [
   },
   {
     id: 'cake-23',
-    name: 'Couture Sculpted Handbag Cake',
+    name: 'Kitenge & Kenyan Heritage Theme Cake',
     description:
-      'Custom-carved fondant luxury handbag cake tailored in your preferred colors, quilted texture, and bespoke initials.',
+      'Custom-carved fondant celebration cake painted with vibrant East African Kitenge patterns tailored in your chosen colors and monogram.',
     category: 'Custom/Theme Cakes',
     tier: 'Deluxe',
-    flavor: 'Red Velvet & White Ganache',
+    flavor: 'Red Velvet & White Chocolate Glaze',
     imageUrl: 'svg:custom-couture',
     sizes: [
       { label: '2.5kg', price: 6800 },
@@ -484,17 +484,17 @@ export const SEED_CAKES: Cake[] = [
     maxPrice: 10800,
     isFeatured: false,
     isAvailable: true,
-    avgRating: 4.8,
+    avgRating: 4.9,
     reviewCount: 0,
   },
   {
     id: 'cake-24',
-    name: 'Vegan Belgian Berry Symphony',
+    name: 'Vegan Coconut, Cocoa & Berry Cake',
     description:
-      'Eggless and dairy-free dark chocolate ganache cake layered with organic raspberry compote and fresh seasonal berries.',
+      'Eggless and dairy-free dark chocolate glaze cake layered with rich Mombasa coconut cream, berry jam, and fresh seasonal fruit.',
     category: 'Vegan/Eggless',
     tier: 'Deluxe',
-    flavor: 'Dairy-Free Dark Chocolate & Berry',
+    flavor: 'Dairy-Free Cocoa, Coconut & Berry',
     imageUrl: 'svg:vegan-berry',
     sizes: [
       { label: '2kg', price: 5000 },
@@ -513,49 +513,49 @@ export const SEED_REVIEWS: Review[] = [
   {
     id: 'rev-01',
     cakeId: 'cake-01',
-    cakeName: 'Raspberry Blush Macaron Celebration',
+    cakeName: 'Vanilla Berry Birthday Drip',
     reviewerName: 'Faith Chebet',
     rating: 5,
-    comment: 'Ordered the 2kg for my sister’s 25th birthday in Elgon View. The raspberry buttercream was balanced and not overly sweet.',
+    comment: 'Ordered the 2kg for my sister’s 25th birthday in Elgon View. Soft vanilla sponge and fresh berry cream without being overly sweet.',
   },
   {
     id: 'rev-02',
     cakeId: 'cake-01',
-    cakeName: 'Raspberry Blush Macaron Celebration',
+    cakeName: 'Vanilla Berry Birthday Drip',
     reviewerName: 'Brian Kiprop',
     rating: 5,
-    comment: 'Delivered right on schedule to Annex. Looked identical to the photos and the macarons on top vanished first!',
+    comment: 'Delivered right on schedule to Annex. Looked identical to the photos and the sweet toppings vanished first!',
   },
   {
     id: 'rev-03',
     cakeId: 'cake-02',
-    cakeName: 'Belgian Truffle Ganache Drip',
+    cakeName: 'Kenyan Black Forest Drip',
     reviewerName: 'Mercy Wanjiku',
     rating: 5,
-    comment: 'Deep, rich cocoa flavor without being dry. Easily the finest chocolate drip cake in Eldoret.',
+    comment: 'Tamu sana! Classic Kenyan Black Forest done right—moist chocolate layers, cherry syrup, and real cream.',
   },
   {
     id: 'rev-04',
     cakeId: 'cake-04',
-    cakeName: 'Ivory Rose Three-Tier Wedding',
+    cakeName: 'Kenyan White Rose Wedding Cake',
     reviewerName: 'Sharon & Kevin',
     rating: 5,
-    comment: 'Our wedding centerpiece was breathtaking. Every guest asked where we ordered the lemon curd tier from!',
+    comment: 'Our wedding centerpiece was breathtaking. Every guest asked where we ordered the vanilla and lemon curd tier from!',
   },
   {
     id: 'rev-05',
     cakeId: 'cake-03',
-    cakeName: 'Rift Valley Berry Mascarpone',
+    cakeName: 'White Forest & Fresh Berry Cake',
     reviewerName: 'Daniel Mutai',
     rating: 5,
-    comment: 'Fresh strawberries and tangy passionfruit made this feel so light after dinner.',
+    comment: 'Fresh strawberries and tangy passionfruit made this White Forest cake feel so light after family lunch.',
   },
   {
     id: 'rev-06',
     cakeId: 'cake-05',
-    cakeName: 'Artisanal Quartet Cupcake Box',
+    cakeName: 'Eldoret Party Cupcake Quartet',
     reviewerName: 'Grace Achieng',
     rating: 5,
-    comment: 'The lavender and lemon cupcakes were a huge hit at our office farewell party.',
+    comment: 'The strawberry and lemon cupcakes were a huge hit at our Eldoret office farewell party.',
   },
 ];
